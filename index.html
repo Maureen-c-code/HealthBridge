@@ -1,100 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HealthBridge | Health for Everyone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HealthBridge shares accessible health information and wellness education for everyone, with an African perspective.">
+<title>HealthBridge | Better health begins with knowledge</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#183b3b;background:#f5faf8}
-header{background:#075b50;color:white;padding:25px 7%}
-header h1{margin:0;font-size:30px}
-header p{margin:6px 0}
-nav{background:#06483f;padding:14px 7%;display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-.hero{padding:65px 8%;background:#d9f2e9;text-align:center}
-.hero h2{font-size:36px;color:#075b50}
-.hero p{font-size:18px;line-height:1.7}
-.btn{display:inline-block;background:#087d69;color:white;padding:13px 22px;text-decoration:none;border-radius:6px;margin-top:12px}
-section{padding:40px 8%}
-h2{color:#075b50}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:white;padding:23px;border-radius:10px;box-shadow:0 2px 9px #0001}
-.card h3{color:#087d69}
-footer{background:#06483f;color:white;text-align:center;padding:25px}
+:root{--teal:#087f70;--deep:#07564f;--mint:#e7f6f1;--ink:#173b39;--muted:#5d7471;--paper:#fbfdfc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial, sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}a{color:inherit}.wrap{width:min(1120px,90%);margin:auto}
+.top{background:var(--deep);color:#e9fffa;padding:8px 0;font-size:13px}.header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 18px #0b51450c}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:24px;font-weight:800;color:var(--deep);text-decoration:none}.brand b{display:inline-grid;place-items:center;background:var(--teal);color:white;border-radius:10px;width:36px;height:36px;margin-right:8px}.links{display:flex;gap:22px}.links a{text-decoration:none;font-weight:700;color:#385956}.links a:hover{color:var(--teal)}button,.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.lang{background:#fff;border:1px solid #d7e7e2;color:var(--deep)}.menu{display:none;background:#fff;border:1px solid #d7e7e2}
+.hero{padding:66px 0;background:linear-gradient(110deg,#e8f7f1,#f5fbf8 60%,#e1f2ed)}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.eyebrow{display:inline-block;background:#d5eee6;color:var(--deep);border-radius:30px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.08em}.hero h1{font-size:clamp(40px,5vw,66px);line-height:1.06;letter-spacing:-2px;color:#104c45;margin:18px 0}.hero h1 span{color:var(--teal)}.hero p{font-size:18px;color:#4e6965}.btn{display:inline-block;text-decoration:none;margin:8px 8px 0 0}.primary{background:var(--teal);color:white}.secondary{background:white;color:var(--deep);border:1px solid #d6e8e1}.hero img{width:100%;height:390px;object-fit:cover;border-radius:24px;box-shadow:0 14px 40px #0f463d18}
+.trust{padding:20px 0;background:#fff;border-bottom:1px solid #e8f0ed}.trust .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#55716c;font-weight:700}
+section{padding:68px 0}.kicker{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h2{font-size:clamp(30px,4vw,43px);line-height:1.15;color:#124d46;margin:8px 0 12px;letter-spacing:-1px}.intro{color:var(--muted);max-width:680px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}.card{background:white;border:1px solid #e7f0ec;border-radius:18px;overflow:hidden;box-shadow:0 7px 24px #123d3408}.card img{width:100%;height:185px;object-fit:cover}.card-body{padding:20px}.icon{font-size:25px}.card h3{color:var(--deep);margin:8px 0}.card p{color:var(--muted)}.textlink{color:var(--teal);font-weight:800;text-decoration:none}
+.about{background:#f0f8f5}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.about img{width:100%;height:350px;object-fit:cover;border-radius:22px}.checks{padding-left:20px;color:#47645f}.checks li{margin:10px 0}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.resource{padding:21px;background:#fff;border:1px solid #e4efea;border-radius:16px}.resource h3{color:var(--deep)}.resource p{color:var(--muted)}
+.ask{background:linear-gradient(120deg,#07564f,#0b8373);color:white;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.ask h2{color:white}.ask p{color:#d9f2eb}.askform{background:white;color:var(--ink);padding:20px;border-radius:15px}.askform input{width:100%;padding:12px;border:1px solid #d8e6e1;border-radius:9px;margin:8px 0 12px;font-size:16px}.answer{display:none;background:#eaf7f2;color:var(--deep);padding:12px;border-radius:9px;margin-top:10px}.small{font-size:12px;color:#6b807b!important}
+.founder{display:flex;gap:25px;align-items:center;background:white;border:1px solid #e6efeb;padding:25px;border-radius:18px}.founder-icon{min-width:120px;height:120px;border-radius:16px;background:var(--mint);display:grid;place-items:center;font-size:48px;color:var(--teal)}.founder p{color:var(--muted)}
+.note{background:#fff8e9;border-left:4px solid #f4bd62;padding:16px 18px;border-radius:9px;color:#655333;margin-top:20px;font-size:14px}
+footer{background:#073f3a;color:#d7eee8;padding:42px 0 20px}.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.footgrid h3,.footgrid h4{color:white}.footgrid a{display:block;color:#d7eee8;text-decoration:none;margin:7px 0}.copy{border-top:1px solid #ffffff25;margin-top:25px;padding-top:16px;font-size:13px}
+@media(max-width:760px){.links{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:18px 5%;flex-direction:column;box-shadow:0 10px 20px #0001}.links.open{display:flex}.menu{display:inline-block}.hero-grid,.about-grid,.ask{grid-template-columns:1fr}.hero img{height:270px}.cards,.resources{grid-template-columns:1fr 1fr}.footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cards,.resources,.footgrid{grid-template-columns:1fr}.hero{padding:45px 0}.hero h1{font-size:43px}.trust .wrap{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.founder{display:block}.founder-icon{height:90px;margin-bottom:18px}.ask{padding:22px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>HealthBridge</h1>
-<p>Connecting People to Better Health Information</p>
-<p>An International Health Platform with an African Perspective</p>
-</header>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#health">Health Topics</a>
-<a href="#resources">Resources</a>
-<a href="#founder">Our Founder</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero" id="home">
-<h2>Bridging the Gap to Better Health</h2>
-<p>Accessible, understandable and reliable health information for everyone, with special attention to African communities.</p>
-<a class="btn" href="#health">Explore Health Topics</a>
-</div>
-
-<section id="about">
-<h2>About HealthBridge</h2>
-<p>HealthBridge is a multilingual healthcare information platform designed to connect people with accessible health knowledge and wellness resources.</p>
-<p>Our mission is to make health information easier to understand, access and share across communities, cultures and countries.</p>
-</section>
-
-<section id="health">
-<h2>Explore Health Topics</h2>
+<div class="top"><div class="wrap">🌍 Health knowledge for every community · Accessible · Inclusive · People-centred</div></div>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#home"><b>✚</b>HealthBridge</a>
+<nav class="links" id="links"><a href="#home" data-en="Home" data-fr="Accueil">Home</a><a href="#about" data-en="About" data-fr="À propos">About</a><a href="#topics" data-en="Health topics" data-fr="Santé">Health topics</a><a href="#resources" data-en="Resources" data-fr="Ressources">Resources</a><a href="#contact" data-en="Contact" data-fr="Contact">Contact</a></nav>
+<div><button class="lang" id="lang">FR / EN</button> <button class="menu" id="menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid"><div>
+<span class="eyebrow" data-en="HEALTH INFORMATION FOR EVERYONE" data-fr="INFORMATIONS DE SANTÉ POUR TOUS">HEALTH INFORMATION FOR EVERYONE</span>
+<h1 data-en="A healthier world starts with <span>understanding.</span>" data-fr="Un monde en meilleure santé commence par <span>la connaissance.</span>">A healthier world starts with <span>understanding.</span></h1>
+<p data-en="Clear, accessible health information to help people make informed decisions about their wellbeing — with an African perspective and a global outlook." data-fr="Des informations de santé claires et accessibles pour aider chacun à prendre des décisions éclairées — avec une perspective africaine et une vision mondiale.">Clear, accessible health information to help people make informed decisions about their wellbeing — with an African perspective and a global outlook.</p>
+<a class="btn primary" href="#topics" data-en="Explore health topics →" data-fr="Explorer les thèmes →">Explore health topics →</a><a class="btn secondary" href="#about" data-en="Discover HealthBridge" data-fr="Découvrir HealthBridge">Discover HealthBridge</a>
+<p class="small" data-en="Educational information · Not a replacement for professional medical care" data-fr="Informations éducatives · Ne remplace pas les soins médicaux professionnels">Educational information · Not a replacement for professional medical care</p></div>
+<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85" alt="Healthcare professional speaking with a patient"></div></section>
+<div class="trust"><div class="wrap"><span>✓ Easy-to-understand information</span><span>🌍 African perspective, global reach</span><span>♡ Health and wellbeing for all</span></div></div>
+<section id="topics"><div class="wrap"><span class="kicker">Explore and learn</span><h2 data-en="Health topics that matter" data-fr="Les sujets de santé qui comptent">Health topics that matter</h2><p class="intro" data-en="Practical health and wellness information designed to support individuals, families and communities." data-fr="Des informations pratiques sur la santé et le bien-être pour accompagner les personnes, les familles et les communautés.">Practical health and wellness information designed to support individuals, families and communities.</p>
 <div class="cards">
-<div class="card">
-<h3>General Health</h3>
-<p>Learn about common health conditions, prevention, healthy living and wellbeing.</p>
-</div>
-<div class="card">
-<h3>Women's Health</h3>
-<p>Information about reproductive health, menstrual health and women's wellbeing.</p>
-</div>
-<div class="card">
-<h3>Health & Wellness</h3>
-<p>Discover information about nutrition, physical activity and healthy lifestyles.</p>
-</div>
-</div>
-</section>
-
-<section id="resources">
-<h2>Health Resources</h2>
-<p>Our goal is to provide educational materials, health awareness information and useful resources that empower individuals and communities.</p>
-<p>HealthBridge aims to make health education accessible in English, French and other languages.</p>
-</section>
-
-<section id="founder">
-<h2>Founder & Project Lead</h2>
-<p>HealthBridge is an initiative developed to improve access to health information through technology, education and digital innovation.</p>
-<p><strong>Founder and Project Lead:</strong> Add founder's name here.</p>
-<p>The project reflects a commitment to using information technology to address healthcare information gaps, particularly across African communities.</p>
-</section>
-
-<section id="contact">
-<h2>Contact HealthBridge</h2>
-<p>Have questions, ideas or suggestions? We welcome collaboration and community engagement.</p>
-<p>Email: contact@healthbridge.org</p>
-</section>
-
-<footer>
-<p>© 2026 HealthBridge. All rights reserved.</p>
-<p>Connecting People. Sharing Knowledge. Improving Health.</p>
-</footer>
-
-</body>
-  </html>
+<article class="card"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=850&q=80" alt="Medical professional caring for a patient"><div class="card-body"><div class="icon">🩺</div><h3 data-en="General health" data-fr="Santé générale">General health</h3><p data-en="Understand common conditions, prevention, check-ups and everyday health questions." data-fr="Comprendre les maladies courantes, la prévention et les questions de santé quotidiennes.">Understand common conditions, prevention, check-ups and everyday health questions.</p><a class="textlink" href="#resources">Explore resources →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=850&q=80" alt="Woman in a wellness setting"><div class="card-body"><div class="icon">🌸</div><h3 data-en="Women's health" data-fr="Santé des femmes">Women's health</h3><p data-en="Learn about menstrual health, reproductive wellbeing and health through every life stage." data-fr="En savoir plus sur la santé menstruelle et reproductive à chaque étape de la vie.">Learn about menstrual health, reproductive wellbeing and health through every life stage.</p><a class="textlink" href="#resources">Explore resources →</a></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=850&q=80" alt="Balanced healthy meal"><div class="card-body"><div class="icon">🍃</div><h3 data-en="Wellness and healthy living" data-fr="Bien-être et vie saine">Wellness and healthy living</h3><p data-en="Discover nutrition, movement, sleep and habits that support a healthier lifestyle." data-fr="Découvrez la nutrition, l'activité physique, le sommeil et les habitudes d'une vie saine.">Discover nutrition, movement, sleep and habits that support a healthier lifestyle.</p><a class="textlink" href="#resources">Explore resources →</a></div></article>
+</div></div></section>
+<section class="about" id="about"><div class="wrap about-grid"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85" alt="Healthcare team working together"><div><span class="kicker">Our purpose</span><h2 data-en="Bridging the gap between people and health knowledge" data-fr="Rapprocher les personnes du savoir en santé">Bridging the gap between people and health knowledge</h2><p data-en="HealthBridge is a multilingual health information initiative built around a simple belief: everyone deserves access to clear, useful health knowledge." data-fr="HealthBridge est une initiative multilingue fondée sur une conviction simple : chacun mérite d'accéder à des connaissances de santé claires et utiles.">HealthBridge is a multilingual health information initiative built around a simple belief: everyone deserves access to clear, useful health knowledge.</p><ul class="checks"><li>Make health information easier to understand.</li><li>Recognise the needs of African communities.</li><li>Support informed conversations with health professionals.</li></ul><a class="btn primary" href="#resources">Browse learning resources</a></div></div></section>
+<section id="resources"><div class="wrap"><span class="kicker">Learn with confidence</span><h2>Your health learning space</h2><p class="intro">Start with trusted public health organisations and build your understanding one topic at a time.</p><div class="resources">
+<article class="resource"><div class="icon">🌐</div><h3>World Health Organization</h3><p>Global health guidance, fact sheets and public health updates.</p><a class="textlink" href="https://www.who.int/health-topics" target="_blank" rel="noopener">WHO health topics ↗</a></article>
+<article class="resource"><div class="icon">🌍</div><h3>WHO Africa</h3><p>Regional health information, programmes and updates for Africa.</p><a class="textlink" href="https://www.afro.who.int/health-topics" target="_blank" rel="noopener">WHO Africa ↗</a></article>
+<article class="resource"><div class="icon">📚</div><h3>MedlinePlus</h3><p>Plain-language health information from the US National Library of Medicine.</p><a class="textlink" href="https://medlineplus.gov/" target="_blank" rel="noopener">Visit MedlinePlus ↗</a></article>
+</div></div></section>
+<section><div class="wrap"><div class="ask"><div><span class="kicker" style="color:#b6e9da">A place to start</span><h2 data-en="What health topic would you like to understand better?" data-fr="Quel sujet de santé souhaitez-vous mieux comprendre ?">What health topic would you like to understand better?</h2><p>Enter a topic and HealthBridge will point you to a relevant learning area.</p></div><form class="askform" id="askform"><label for="question">Your health topic</label><input id="question" required placeholder="e.g. blood pressure, periods, nutrition"><button class="btn primary" type="submit">Find a topic →</button><div class="answer" id="answer" role="status"></div><p class="small">This simple guide is not an AI medical assistant. Your question is not sent or stored.</p></form></div></div></section>
+<section><div class="wrap"><div class="founder"><div class="founder-icon">✚</div><div><span class="kicker">The project</span><h2 style="font-size:28px">Founder &amp; Project Lead</h2><p>HealthBridge is an independent digital health information project led by its founder, bringing together information technology, health education and a commitment to making useful knowledge more accessible. The platform is being developed as a multilingual resource for communities in Africa and around the world.</p></div></div><div class="note"><strong>A note about your health</strong><br>HealthBridge provides general educational information only. It does not diagnose conditions, prescribe treatment or replace advice from a qualified healthcare professional. If you have urgent symptoms, seek medical care promptly.</div></div></section>
+</main>
+<footer id="contact"><div class="wrap"><div class="footgrid"><div><a class="brand" style="color:white" href="#home">✚ HealthBridge</a><p>Connecting people to accessible health information, with an African perspective and a global outlook.</p></div><div><h4>Explore</h4><a href="#about">About us</a><a href="#topics">Health topics</a><a href="#resources">Learning resources</a></div><div><h4>Languages</h4><p>English · Français</p><p>More languages are part of our roadmap.</p></div></div><div class="copy">© <span id="year"></span> HealthBridge. Connecting People. Sharing Knowledge. Improving Health.</div></div></footer>
+<script>
+const nav=document.getElementById('links');document.getElementById('menu').onclick=()=>nav.classList.toggle('open');nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+let lang='en';document.getElementById('lang').onclick=()=>{lang=lang==='en'?'fr':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-fr]').forEach(e=>e.innerHTML=e.dataset[lang]);document.getElementById('lang').textContent=lang==='en'?'FR / EN':'EN / FR';document.getElementById('question').placeholder=lang==='en'?'e.g. blood pressure, periods, nutrition':'ex. tension, règles, nutrition'};
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('askform').onsubmit=e=>{e.preventDefault();let q=document.getElementById('question').value.toLowerCase(),m='Start with our health topics above.';if(/woman|women|period|menstrual|pregnan|reproduct|femme|règle|grossesse/.test(q))m="Women's health is the closest match. Explore the Women's Health card above.";else if(/food|diet|nutrition|exercise|fitness|sleep|wellness|meal|aliment|sommeil|sport/.test(q))m='Wellness and healthy living is the closest match.';else if(/blood|heart|pressure|diabetes|fever|pain|health|santé|douleur|fièvre|diabète/.test(q))m='General health is the closest match.';document.getElementById('answer').textContent=m;document.getElementById('answer').style.display='block';document.getElementById('topics').scrollIntoView({behavior:'smooth'})};
+</script>
+</body></html>
